@@ -1,0 +1,43 @@
+# canary-config-diff
+
+**配置漂移检测：忽略注释、顺序、引号、布尔值写法等噪声，只报「真正改变运行时行为」的差异。**
+
+零依赖。文本 diff 会在 200 行配置里报出 50 处噪声；本工具把它们压到 1 处真正危险的变化。
+
+## 3 步跑通
+
+```bash
+printf 'PORT=80\ngenerated_at=1\nDEBUG=true\n' > /tmp/prod.env
+printf 'PORT=8080\ngenerated_at=2\nDEBUG=1\n' > /tmp/staging.env
+python -m canary_config_diff /tmp/prod.env /tmp/staging.env
+python -m canary_config_diff /tmp/prod.env /tmp/staging.env --format json --fail-on-impact
+```
+
+真实输出：
+
+```
+canary-config-diff: 3 change(s), 1 behaviour-impacting, 2 noise suppressed
+  noise  changed   DEBUG: 'true' -> '1'
+  noise  changed   generated_at: '1' -> '2'
+  IMPACT changed   PORT: '80' -> '8080'
+note: behaviour_impact is heuristic: review each key in context...
+```
+
+## 为什么不一样
+
+- **语义归一化**：`true/1/on/yes` 等价、URL 尾部斜杠等价、已知元数据键（generated_at/build_id）自动降噪。
+- **抑制可见**：被压掉的噪声数 `noise_suppressed` 显式输出——「静默即失败」的反面，这里刻意让静默可见。
+- **嵌套 JSON**：扁平化 `server.host` 后比较，处理配置结构变化。
+- **门禁可控**：`--fail-on-impact` 仅在有行为影响时退出 1，适合"配置上线前 diff 卡点"。
+
+## 验证
+
+```bash
+PYTHONPATH=src python -m pytest -q -o addopts=
+```
+
+## 扩展方向
+
+- 加 per-key 影响规则表（哪些 key 改动需要审批）
+- 支持 YAML/TOML（用标准库 tomllib + 自写 YAML 子集）
+- 与 secgraph 打通：配置漂移作为行为变更证据
