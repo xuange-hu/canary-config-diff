@@ -4,6 +4,13 @@
 
 零依赖。文本 diff 会在 200 行配置里报出 50 处噪声；本工具把它们压到 1 处真正危险的变化。
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/canary-config-diff.git"
+canary-config-diff --help  # 装完直接可用；不想装就用 python -m canary_config_diff
+```
+
 ## 3 步跑通
 
 ```bash

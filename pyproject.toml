@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Semantic config diff ignoring comments, order and formatting noise"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 canary-config-diff = "canary_config_diff.__main__:main"
