@@ -1,4 +1,5 @@
 # canary-config-diff
+[![ci](https://github.com/xuange-hu/canary-config-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/canary-config-diff/actions/workflows/ci.yml)
 
 **配置漂移检测：忽略注释、顺序、引号、布尔值写法等噪声，只报「真正改变运行时行为」的差异。**
 
