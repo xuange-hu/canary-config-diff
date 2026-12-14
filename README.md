@@ -24,10 +24,10 @@ python -m canary_config_diff /tmp/prod.env /tmp/staging.env --format json --fail
 
 ```
 canary-config-diff: 3 change(s), 1 behaviour-impacting, 2 noise suppressed
-  noise  changed   DEBUG: 'true' -> '1'
-  noise  changed   generated_at: '1' -> '2'
-  IMPACT changed   PORT: '80' -> '8080'
-note: behaviour_impact is heuristic: review each key in context...
+  noise  changed  DEBUG: 'true' -> '1'
+  IMPACT changed  PORT: '80' -> '8080'
+  noise  changed  generated_at: '1' -> '2'
+note: behaviour_impact is heuristic: review each key in context; a 'changed' flag means the raw value differs and the key is not a known noise field
 ```
 
 ## 为什么不一样
@@ -40,7 +40,7 @@ note: behaviour_impact is heuristic: review each key in context...
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向
