@@ -27,10 +27,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fail-on-impact", action="store_true")
     args = ap.parse_args(argv)
 
-    with open(args.a, encoding="utf-8") as fh:
-        cfg_a = parse_config(fh.read())
-    with open(args.b, encoding="utf-8") as fh:
-        cfg_b = parse_config(fh.read())
+    try:
+        with open(args.a, encoding="utf-8") as fh:
+            cfg_a = parse_config(fh.read())
+        with open(args.b, encoding="utf-8") as fh:
+            cfg_b = parse_config(fh.read())
+    except (OSError, ValueError) as exc:
+        print(f"canary-config-diff: error: {exc}", file=sys.stderr)
+        return 2
     diff = compare(cfg_a, cfg_b, path_a=args.a, path_b=args.b)
 
     if args.format == "json":

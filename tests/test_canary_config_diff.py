@@ -59,3 +59,10 @@ def test_cli_formats_and_gate(tmp_path):
     data = json.loads(js.stdout)
     assert data["impactful_count"] == 1
     assert gate.returncode == 1
+
+
+def test_missing_input_exits_two_without_traceback(tmp_path, capsys):
+    from canary_config_diff.__main__ import main
+    rc = main([str(tmp_path / "a.env"), str(tmp_path / "b.env")])
+    assert rc == 2
+    assert "error:" in capsys.readouterr().err

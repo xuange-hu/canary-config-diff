@@ -66,3 +66,7 @@ PYTHONPATH=src python -m pytest -q
 - [sbom-poison-diff](https://github.com/xuange-hu/sbom-poison-diff) — SBOM 投毒信号对比
 
 要一次性把仓库里所有配置类问题扫成一份 SARIF（含跨引擎互证），用 [seclint](https://github.com/xuange-hu/seclint)。
+
+## 退出码
+
+`0` 正常比较（无影响性变更或未启用 `--fail-on-impact`），`1` `--fail-on-impact` 且存在影响性变更，`2` 输入文件缺失/不可读或 JSON 解析失败（stderr 单行报错，不抛 traceback）。
